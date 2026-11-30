@@ -4,6 +4,13 @@ All notable changes to Arcade are documented here.
 This project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.4](https://github.com/ArcadeAI/arcade-plugin/compare/v0.9.3...v0.9.4) (2026-11-30)
+
+
+### Bug Fixes
+
+* keep the Claude Directory bundle at the submitted path ([#67](https://github.com/ArcadeAI/arcade-plugin/issues/67)) ([11c0aef](https://github.com/ArcadeAI/arcade-plugin/commit/11c0aef6442f4a313d03b389415459e1e358f4f4))
+
 ## [0.9.3](https://github.com/ArcadeAI/arcade-plugin/compare/v0.9.2...v0.9.3) (2026-11-24)
 
 
