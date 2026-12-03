@@ -39,9 +39,10 @@ function claude(args, env) {
   if (result.status !== 0) {
     throw new Error(`claude ${args.join(" ")} exited with ${result.status}:\n${result.stdout}${result.stderr}`);
   }
+  return result.stdout;
 }
 
-function verifyInstall(copy, config, marketplace) {
+function verifyInstall(copy, config, marketplace, gatewayUrl = "") {
   const plugin = marketplace.plugins[0].name;
   // Pass only PATH and the temp-folder, Windows system, and locale variables
   // below. Do not copy the parent environment.
@@ -51,7 +52,13 @@ function verifyInstall(copy, config, marketplace) {
     if (value) env[name] = value;
   }
   claude(["plugin", "marketplace", "add", copy], env);
-  claude(["plugin", "install", `${plugin}@${marketplace.name}`], env);
+  const options = gatewayUrl ? ["--config", `gateway_url=${gatewayUrl}`] : [];
+  claude(["plugin", "install", `${plugin}@${marketplace.name}`, ...options], env);
+  if (gatewayUrl) {
+    const info = claude(["mcp", "get", `plugin:${plugin}:arcade`], env);
+    assert.ok(info.split(/\r?\n/).some((line) => line.trim() === `URL: ${gatewayUrl}`),
+      "installed plugin did not resolve the configured gateway URL");
+  }
 
   const pluginCache = join(config, "plugins", "cache", marketplace.name, plugin);
   const versions = existsSync(pluginCache) ? readdirSync(pluginCache) : [];
@@ -93,7 +100,7 @@ try {
   const marketplace = JSON.parse(readFileSync(marketplacePath, "utf8"));
   const [entry] = marketplace.plugins;
   assert.equal(entry.source, `./${PLUGIN_DIR}`);
-  const direct = verifyInstall(copy, join(config, "direct"), marketplace);
+  const direct = verifyInstall(copy, join(config, "direct"), marketplace, "https://127.0.0.1:1/mcp/company");
   assert.equal(direct.manifest.hooks, `./${HOSTS["claude-code"].manifest}`);
   const hooks = JSON.parse(readFileSync(join(direct.installed, direct.manifest.hooks), "utf8"));
   assert.deepEqual(hooks, buildHookManifest("claude-code"));
