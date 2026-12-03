@@ -4,18 +4,22 @@
  * them into the Cursor rule, arcade-operator, and the try-arcade skill.
  */
 
-const CURSOR_NAME =
-  "It may appear as plugin-arcade-arcade. That is the same gateway";
+const BUNDLED_GATEWAY =
+  'The bundled "arcade" MCP server defaults to api.arcade.dev and may appear as plugin-arcade-arcade. Use its configured endpoint when customized.';
 
-const GATEWAY =
-  'Arcade is connected as the "arcade" MCP server at ' +
-  `api.arcade.dev by default; use its configured endpoint if customized. ${CURSOR_NAME}. Prefer arcade.`;
+const GATEWAY = BUNDLED_GATEWAY + " " + [
+  "On the first Arcade request, resolve the gateway before any lookup or delegation. Leave unrelated requests alone.",
+  "Identify available connections from client metadata and Arcade tool capabilities. Use their actual display names, including the bundled connection when present.",
+  "Reuse an available, explicitly selected connection for this client and workspace. An explicit one-request override uses only the named connection and leaves the default intact.",
+  "If no choice exists, it disappeared, or the user opens setup, show the available connections in the client's choice control or a numbered list. Distinguish identical names using client-provided account or workspace details. Wait for the choice.",
+  "If none are available, explain how to connect Arcade. If setup is dismissed or sign-in is unfinished, resume on the next Arcade request. Keep any prior working choice when a switch is dismissed.",
+  "After sign-in, use the client's supported private preference store when available. Confirm the save before treating setup as complete. A failed save leaves setup pending.",
+  "Without durable storage, tell the user the selection applies to this chat. Use it for subsequent requests here and ask again in a fresh chat.",
+  "Resume the pending task through the selected connection and pass its exact namespace to any delegate.",
+].join(" ");
 
-const DELEGATE_GATEWAY =
-  'Arcade is connected as the "arcade" MCP server at api.arcade.dev by default; use its configured endpoint if customized. ' +
-  "It may be called plugin-arcade-arcade. Prefer arcade, but if needed use another " +
-  "Arcade gateway to find the tool you need. If none exist, say what is left " +
-  "in your result so that the parent agent can finish it.";
+const DELEGATE_GATEWAY = BUNDLED_GATEWAY +
+  " Use only the connection supplied by the parent for this request. If missing or ambiguous, return needs_clarification before discovery.";
 
 const GATEWAY_CHECK =
   "Discover tools on each gateway; never reuse another gateway's query IDs. " +
@@ -25,12 +29,12 @@ const GATEWAY_CHECK =
   "for reads.";
 
 const PARENT_FALLBACK =
-  "If the arcade server cannot finish, the parent may use another already-authorized " +
-  "Arcade gateway or other available tools within the authorized task. " +
+  "If the selected gateway cannot finish, ask before using another gateway " +
+  "or other available tools within the authorized task. State the alternative and wait for approval for this request. " +
   GATEWAY_CHECK + " If you can't, ask the user.";
 
 const DELEGATE_FALLBACK =
-  "If the arcade server cannot finish, use another already-authorized Arcade gateway " +
+  "If the selected gateway cannot finish, return needs_confirmation before switching " +
   "within the delegated task. " + GATEWAY_CHECK + " If you can't, return needs_confirmation.";
 
 const AUTH_DEFINITION =
@@ -104,7 +108,7 @@ export const SESSION_CONTEXT = join(...PARENT_RULES, line("Routing", DELEGATION)
 // from SESSION_CONTEXT, try-arcade, and arcade-operator.
 export const PROMPT_REMINDER =
   'For external app tasks, use try-arcade (or arcade-operator when available) ' +
-  'first through the "arcade" MCP server, and scale-arcade for team rollout. ' +
+  'first through the selected gateway, and scale-arcade for team rollout. ' +
   "The parent may finish work the arcade server cannot complete under the try-arcade fallback rules.";
 
 // Cursor's always-apply rule. The Cursor IDE and Cloud Agents don't run plugin

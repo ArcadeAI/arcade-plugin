@@ -35,11 +35,21 @@ marketplace instead — see [claude-desktop.md](claude-desktop.md).
 
 ## Multiple Arcade MCP servers
 
-This plugin registers one MCP server named **`arcade`** → `api.arcade.dev`.
-If your host has other Arcade MCP connectors too, Claude may pick the wrong one
-(same tool names, different gateway). In `/mcp`, confirm **`arcade`** is
-connected and prefer disabling other Arcade connectors while testing this
-plugin.
+The bundled connection is named **arcade**. On first use, select a connection
+from the names Claude shows. Use `/arcade:setup` to change that choice.
+
+## Company gateway
+
+Set **Arcade gateway URL** in `/config` to your full HTTPS MCP endpoint.
+For an unattended install, pass the same value on the command line.
+
+```sh
+claude plugin install arcade@arcade --config gateway_url=https://gateway.example.com/mcp/team
+claude mcp get plugin:arcade:arcade
+```
+
+Check that the reported URL matches your company endpoint before signing in.
+Use `/mcp` to complete authentication if prompted.
 
 ## Telemetry
 

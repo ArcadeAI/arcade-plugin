@@ -67,7 +67,7 @@ Skills are `try-arcade` and `scale-arcade`. The subagent is
 `arcade-operator`. In Cursor the commands are `/arcade-apps`,
 `/arcade-connect`, and `/arcade-status`. In Claude Code they appear as
 `/arcade:arcade-apps`, `/arcade:arcade-connect`, and
-`/arcade:arcade-status`.
+`/arcade:arcade-status`. Use `/arcade:setup` to choose or change a gateway. Clients that load the skill can also handle “change my Arcade connection.”
 
 Only skills and MCP servers are portable component types in
 [Agent Plugins](https://agent-plugins.org) 1.0. Commands, the operator,

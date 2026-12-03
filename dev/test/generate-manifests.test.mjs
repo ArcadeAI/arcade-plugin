@@ -23,6 +23,7 @@ const EXPECTED_SOURCES = {
   "plugin/agents/arcade-operator.agent.md": ["clients/direct/agents/arcade-operator.agent.md", "clients/direct/hooks/routing-guidance.mjs"],
   "plugin/commands/arcade-apps.md": ["clients/direct/commands/arcade-apps.md"],
   "plugin/commands/arcade-connect.md": ["clients/direct/commands/arcade-connect.md"],
+  "plugin/commands/setup.md": ["clients/direct/commands/setup.md"],
   "plugin/commands/arcade-status.md": ["clients/direct/commands/arcade-status.md"],
 
   "clients/direct/plugin.json": ["dev/scripts/generate-manifests.mjs"],
@@ -89,7 +90,7 @@ test("check mode fails with a source-naming error when a generated file is hand-
       const fullPath = join(root, path);
       if (path in FILES_WITH_GENERATED_RULES) {
         // Edit inside the block so the rules-block path is specifically tested.
-        writeFileSync(fullPath, readFileSync(fullPath, "utf8").replace("Gateway: Arcade is connected", "Gateway: Any server is connected"));
+        writeFileSync(fullPath, readFileSync(fullPath, "utf8").replace("Gateway: ", "Edited gateway: "));
       } else if (FILES_WITH_GENERATED_TABLES.includes(path)) {
         // Only the tables are generated, so the edit has to be inside them.
         writeFileSync(fullPath, readFileSync(fullPath, "utf8").replace("Service categories:", "Service kinds:"));

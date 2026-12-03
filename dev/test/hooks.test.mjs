@@ -192,13 +192,13 @@ const DELEGATE_SCOPE = [
   /Use Arcade gateways for delegated work/,
   /Do not substitute non-Arcade MCP servers, CLIs, built-in search, or direct APIs/,
   /Return unfinished work to the parent/,
-  /another already-authorized Arcade gateway within the delegated task/,
+  /return needs_confirmation before switching/,
   /name the source account for reads\. If you can't, return needs_confirmation\./,
   /For permission denial, return failed with the actual error/,
 ];
 
 const FALLBACK_RULES = [
-  /If the arcade server cannot finish,/,
+  /If the selected gateway cannot finish,/,
   /confirm the intended app account with the app's who-am-I tool/,
   /Write only through a confirmed account, and name the source account for reads\./,
   /Discover tools on each gateway; never reuse another gateway's query IDs/,
@@ -208,18 +208,18 @@ const FALLBACK_RULES = [
 ];
 
 const PARENT_FALLBACK_RULES = [
-  /another already-authorized Arcade gateway or other available tools within the authorized task/,
+  /ask before using another gateway/,
   /name the source account for reads\. If you can't, ask the user\./,
   /For permission denial, stop and ask the user to resolve it/,
 ];
 
 const CORE_RULES = {
-  PROMPT_REMINDER: [PROMPT_REMINDER, [/"arcade" MCP server/, /try-arcade/, /arcade-operator/, /arcade server cannot complete/]],
+  PROMPT_REMINDER: [PROMPT_REMINDER, [/selected gateway/, /try-arcade/, /arcade-operator/, /arcade server cannot complete/]],
   CURSOR_RULE: [CURSOR_RULE, [/"arcade" MCP server/, /api\.arcade\.dev/, /try-arcade/, /scale-arcade/, /arcade-operator/, /stop and ask the user to authenticate/, /needsAuth/, /Keep tool discovery/, /plugin-arcade-arcade/, ...FALLBACK_RULES, ...PARENT_FALLBACK_RULES]],
   SESSION_CONTEXT: [SESSION_CONTEXT, [/"arcade" MCP server/, /api\.arcade\.dev/, /try-arcade/, /scale-arcade/, /arcade-operator/, /stop and ask the user to authenticate/, /needsAuth/, /Keep tool discovery/, ...FALLBACK_RULES, ...PARENT_FALLBACK_RULES]],
-  SKILL_RULES: [SKILL_RULES, [/"arcade" MCP server/, /api\.arcade\.dev/, /Prefer arcade/, /any namespace name/, /Arcade_SelectTools/, /Arcade_UseTool/, /stop and ask the user to authenticate/, /needsAuth/, ...FALLBACK_RULES, ...PARENT_FALLBACK_RULES]],
-  OPERATOR_RULES: [OPERATOR_RULES, [/"arcade" MCP server/, /api\.arcade\.dev/, /Prefer arcade/, /return needs_auth/, /return failed/, /needsAuth/, ...FALLBACK_RULES, ...DELEGATE_SCOPE]],
-  SUBAGENT_CONTEXT: [SUBAGENT_CONTEXT, [/"arcade" MCP server/, /api\.arcade\.dev/, /Prefer arcade/, /try-arcade/, /return needs_auth/, /needsAuth/, /Keep tool discovery/, ...FALLBACK_RULES, ...DELEGATE_SCOPE]],
+  SKILL_RULES: [SKILL_RULES, [/"arcade" MCP server/, /api\.arcade\.dev/, /first Arcade request/, /any namespace name/, /Arcade_SelectTools/, /Arcade_UseTool/, /stop and ask the user to authenticate/, /needsAuth/, ...FALLBACK_RULES, ...PARENT_FALLBACK_RULES]],
+  OPERATOR_RULES: [OPERATOR_RULES, [/"arcade" MCP server/, /api\.arcade\.dev/, /connection supplied by the parent/, /return needs_auth/, /return failed/, /needsAuth/, ...FALLBACK_RULES, ...DELEGATE_SCOPE]],
+  SUBAGENT_CONTEXT: [SUBAGENT_CONTEXT, [/"arcade" MCP server/, /api\.arcade\.dev/, /connection supplied by the parent/, /try-arcade/, /return needs_auth/, /needsAuth/, /Keep tool discovery/, ...FALLBACK_RULES, ...DELEGATE_SCOPE]],
 };
 
 // The parent conversation tries Arcade first but may finish with other tools.

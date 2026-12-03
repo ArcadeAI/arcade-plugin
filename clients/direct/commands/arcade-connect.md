@@ -3,8 +3,9 @@ name: arcade-connect
 description: Connect an app to Arcade (Google, GitHub, Slack, Notion, …) with a one-time sign-in.
 ---
 
-Help the user connect the app they name through the **`arcade` MCP server
-only** (plugin gateway).
+Apply the gateway selection workflow in try-arcade before this request.
+
+Help the user connect the app they name through the selected Arcade connection.
 
 1. Discover whether the app is already connected. If it is, say so (with
    the account) and stop.
