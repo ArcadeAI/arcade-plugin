@@ -56,12 +56,12 @@ test(".cursor-plugin paths exist", () => {
   assert.ok(existsSync(path.join(ROOT, script)), `missing ${script}`);
 });
 
-test("commands are named arcade-* and listed in the support matrix and README", () => {
+test("commands follow the public names and are listed in the support matrix and README", () => {
   const matrix = readRepoFile("docs/support-matrix.md");
   const readme = readRepoFile("README.md");
   for (const file of readdirSync(path.join(ROOT, "clients/direct", "commands"))) {
     const name = file.replace(/\.md$/, "");
-    assert.match(name, /^arcade-/);
+    assert.match(name, /^(?:arcade-.+|setup)$/);
     assert.match(readRepoFile(`clients/direct/commands/${file}`), new RegExp(`^name: ${name}$`, "m"));
     assert.match(matrix, new RegExp(`/arcade:${name}`));
     assert.match(readme, new RegExp(`/${name}\\b`));

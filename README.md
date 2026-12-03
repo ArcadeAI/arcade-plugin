@@ -117,6 +117,7 @@ support, client-version limits, and partial behavior are detailed in the
 - "What can Arcade do?"
 - "We want this workflow on a team gateway. What should we set up?"
 - `/try-arcade` or `/scale-arcade`
+- `/setup` — choose or change your Arcade connection (Claude Code: `/arcade:setup`). The skill asks on first use when it runs without a saved choice. On clients without commands, ask “change my Arcade connection.”
 - `/arcade-status` — check the gateway, sign-in, and connected apps
 - `/arcade-connect google` — connect an app ahead of time
 - `/arcade-apps` — see or disconnect connected apps

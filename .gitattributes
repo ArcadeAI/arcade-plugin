@@ -23,3 +23,4 @@ plugin/agents/arcade-operator.agent.md linguist-generated=true
 plugin/commands/arcade-apps.md linguist-generated=true
 plugin/commands/arcade-connect.md linguist-generated=true
 plugin/commands/arcade-status.md linguist-generated=true
+plugin/commands/setup.md linguist-generated=true
